@@ -1,6 +1,6 @@
 # Virtual Mart
 
-AI-powered checkout for small retail shops. A webcam detects the products placed on the counter, a web screen shows the live cart, and the owner confirms payment through Telegram. A receipt is then generated as JPG and PDF.
+AI-powered checkout for small retail shops. A webcam detects the products placed on the counter, a web screen shows the live cart, and the owner confirms payment. A receipt is then generated as JPG and PDF.
 
 ## Features
 
@@ -8,7 +8,6 @@ AI-powered checkout for small retail shops. A webcam detects the products placed
 - **Stable cart**: a product is added or removed only after it has been seen consistently over several frames, so a single bad frame does not change the order
 - **False-detection filters**: per-product confidence thresholds, minimum box size, and one label per object
 - **Frozen orders**: the cart is locked when the cashier presses Done, so moving items afterwards does not change the total
-- **Telegram payment confirmation** with Confirm and Cancel buttons, plus a `/sales` daily summary
 - **Receipts** generated as JPG and PDF
 - **Sales history** stored in a local SQLite database
 - **Local only**: the web server listens on `127.0.0.1`
@@ -28,16 +27,10 @@ Prices are defined in the `PRODUCTS` dictionary in `scripts/detect_web_v3.py`.
 
 ## How it works
 
-```
-Webcam ──► YOLO11 detection ──► Flask counter screen ──► [Done]
-                                                            │
-Receipt (JPG + PDF) ◄── [Confirm Payment] ◄── Telegram bot ◄┘
-```
-
 1. The webcam watches the counter and YOLO11 detects the products.
 2. The counter screen shows the live video and the cart.
-3. The cashier presses **Done**. The order is frozen and sent to the owner on Telegram.
-4. The owner presses **Confirm Payment**. The sale is saved and the receipt is sent.
+3. The cashier presses **Done**. The order is frozen.
+4. The owner confirms payment. The sale is saved and the receipt is generated.
 
 ## Project structure
 
@@ -50,16 +43,13 @@ Virt_Mart/
     ├── detect_web_v3.py                   # camera, detection, web server
     ├── augment.py                         # lighting augmentation for training images
     └── transaction/
-        ├── bot.py                         # Telegram bot
-        ├── receipt.py                     # receipt generator
-        └── config.json                    # bot token and owner ID (do not commit)
+        └── receipt.py                     # receipt generator
 ```
 
 ## Requirements
 
 - Python 3.10 or newer
 - A webcam
-- A Telegram account
 
 ## Installation
 
@@ -69,42 +59,16 @@ cd virtual-mart
 pip install -r requirements.txt
 ```
 
-## Configuration
-
-1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token.
-2. Get your numeric Telegram user ID from [@userinfobot](https://t.me/userinfobot).
-3. Create `scripts/transaction/config.json`:
-
-```json
-{
-  "telegram_bot_token": "YOUR_BOT_TOKEN",
-  "telegram_owner_id": "YOUR_NUMERIC_USER_ID",
-  "flask_server": "http://localhost:5000"
-}
-```
-
-> **Never commit `config.json`.** It contains your bot token. Add it to `.gitignore`.
-
 ## Usage
-
-Run each command in its own terminal, starting with the detector:
 
 ```bash
 python3 scripts/detect_web_v3.py
-python3 scripts/transaction/bot.py
 ```
 
-1. Send `/start` to your bot once. Telegram does not allow a bot to message you before this.
-2. Open http://localhost:5000 on the counter screen.
-3. Place products on the counter and press **Done**.
-4. Confirm payment in Telegram. The receipt is sent to the same chat.
-
-Bot commands:
-
-| Command | Description |
-|---|---|
-| `/start` | Check that the bot is running |
-| `/sales` | Today's transactions, revenue and top products |
+1. Open http://localhost:5000 on the counter screen.
+2. Place products on the counter. They appear in the cart automatically.
+3. Press **Done** to freeze the order.
+4. After payment is confirmed, the receipt is saved to the `Receipt/` folder.
 
 ## Settings
 
@@ -143,9 +107,7 @@ Keep the number of images per product roughly balanced. A heavily imbalanced dat
 |---|---|
 | `Camera offline` on the counter screen | Change `CAMERA_SOURCE`, and close other apps that use the webcam |
 | A product is detected when it is not on the counter | Raise its value in `CLASS_MIN_CONF`, then add more training images |
-| Bot does not send the order | Make sure `/start` was sent once and `detect_web_v3.py` is running |
-| `'NoneType' object has no attribute 'run_repeating'` | Run `pip install "python-telegram-bot[job-queue]"` |
-| `invalid literal for int()` on startup | `telegram_owner_id` in `config.json` must be your numeric ID |
+| A product is not detected | Lower `CONF_THRESHOLD` slightly, or set `IMAGE_SIZE = 640` |
 
 ## Status
 
@@ -153,4 +115,4 @@ Work in progress. The detection model is still being improved with a larger and 
 
 ## Tech stack
 
-YOLO11 (Ultralytics) · OpenCV · Flask · python-telegram-bot · Pillow · SQLite · Albumentations · Roboflow
+YOLO11 (Ultralytics) · OpenCV · Flask · Pillow · SQLite · Albumentations · Roboflow
