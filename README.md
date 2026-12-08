@@ -67,7 +67,7 @@ On the video feed, **green boxes** are counted and **grey boxes** are detected b
 3. Label the images in [Roboflow](https://roboflow.com) and export in **YOLOv8** format, which is compatible with YOLO11.
 4. Train, for example on Google Colab:
    ```bash
-   yolo train model=yolo11s.pt data=data.yaml epochs=200 imgsz=640
+   yolo train model=yolo11s.pt data=data.yaml epochs=200 
    ```
 5. Copy `best.pt` to `runs/detect/train-7/weights/` or update `PRODUCT_MODEL_PATH`.
 
