@@ -1,6 +1,6 @@
 # Virtual Mart
 
-AI-powered checkout for small retail shops. A webcam detects the products placed on the counter, a web screen shows the live cart, and the owner confirms payment. A receipt is then generated as JPG and PDF.
+AI-powered checkout for small retail shops. A webcam detects the products placed on the counter, a web screen shows the live cart, and the owner confirms payment.
 
 ## Features
 
@@ -12,39 +12,12 @@ AI-powered checkout for small retail shops. A webcam detects the products placed
 - **Sales history** stored in a local SQLite database
 - **Local only**: the web server listens on `127.0.0.1`
 
-## Supported products
-
-| Class | Display name | Price |
-|---|---|---|
-| CH-Peach-Tea | CH Peach Tea | $0.75 |
-| Coca-Cola | Coca Cola | $0.50 |
-| Dasani | Dasani | $0.25 |
-| V-Cola | V Cola | $0.75 |
-| V-Water | V Water | $0.25 |
-| V-lemon-Tea | V Lemon Tea | $0.75 |
-
-Prices are defined in the `PRODUCTS` dictionary in `scripts/detect_web_v3.py`.
-
 ## How it works
 
 1. The webcam watches the counter and YOLO11 detects the products.
 2. The counter screen shows the live video and the cart.
 3. The cashier presses **Done**. The order is frozen.
 4. The owner confirms payment. The sale is saved and the receipt is generated.
-
-## Project structure
-
-```
-Virt_Mart/
-├── requirements.txt
-├── README.md
-├── runs/detect/train-7/weights/best.pt    # trained model
-└── scripts/
-    ├── detect_web_v3.py                   # camera, detection, web server
-    ├── augment.py                         # lighting augmentation for training images
-    └── transaction/
-        └── receipt.py                     # receipt generator
-```
 
 ## Requirements
 
@@ -54,7 +27,7 @@ Virt_Mart/
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/virtual-mart.git
+git clone [https://github.com/YOUR_USERNAME/virtual-mart.git](https://github.com/CHAMROEN-CHM/Virt-Mart.git)
 cd virtual-mart
 pip install -r requirements.txt
 ```
