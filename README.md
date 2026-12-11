@@ -4,7 +4,7 @@ AI-powered checkout for small retail shops. A webcam detects the products placed
 
 ## Features
 
-- **Real-time product detection** using a custom-trained YOLO11s model (6 products)
+- **Real-time product detection** using a custom-trained YOLO11s model (5 products)
 - **Stable cart**: a product is added or removed only after it has been seen consistently over several frames, so a single bad frame does not change the order
 - **False-detection filters**: per-product confidence thresholds, minimum box size, and one label per object
 - **Frozen orders**: the cart is locked when the cashier presses Done, so moving items afterwards does not change the total
@@ -18,8 +18,7 @@ AI-powered checkout for small retail shops. A webcam detects the products placed
 | Model class | Display name | Price |
 |---|---|---|
 | `CH-Peach-Tea` | CH Peach Tea | $0.75 |
-| `Coca-Cola` | Coca Cola | $0.50 |
-| `Dasani` | Dasani | $0.25 |
+| `Coca-Cola` | Coca Cola | $0.50 
 | `V-Cola` | V Cola | $0.75 |
 | `V-Water` | V Water | $0.25 |
 | `V-lemon-Tea` | V Lemon Tea | $0.75 |
@@ -206,7 +205,7 @@ Each time the model is trained again (more photos, a new product), the result is
 ```
 runs/
 └── detect/
-    ├── train-v1/weights/best.pt    # first model, 6 products
+    ├── train-v1/weights/best.pt    # first model, 5 products
     ├── train-v2/weights/best.pt    # next training
     └── train-v3/weights/best.pt    # and so on
 ```
@@ -230,7 +229,7 @@ Keep a short note of what each version was trained on. This table is an example.
 
 | Version | Products | Notes |
 |---|---|---|
-| `train-v1` | 6 | First model: Peach Tea, Coca-Cola, Dasani, V-Cola, V-Water, V Lemon Tea |
+| `train-v1` | 5 | First model: Peach Tea, Coca-Cola, V-Cola, V-Water, V Lemon Tea |
 | `train-v2` | | |
 
 Each `best.pt` is about 19 MB. If the repository gets large, keep only the version in use under `runs/` and put older ones in a GitHub Release.
