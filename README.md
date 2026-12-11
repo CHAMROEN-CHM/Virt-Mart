@@ -1,3 +1,4 @@
+
 # Virtual Mart
 
 AI-powered checkout for small retail shops. A webcam detects the products placed on the counter, a web screen shows the live cart, and the cashier takes payment with a **Pay** button on the same screen. The receipt is generated straight away.
